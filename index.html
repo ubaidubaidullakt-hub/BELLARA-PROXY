@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> - CYAN GLASS CORE</title>
+    <style>
+        :root {
+            --glass-bg: rgba(10, 25, 50, 0.5);
+            --glass-border: rgba(0, 180, 255, 0.3);
+            --accent-color: #00d2ff;
+            --accent-glow: rgba(0, 210, 255, 0.4);
+            --text-color: #ffffff;
+            --text-dim: #8da9c4;
+            --terminal-cyan: #00ffcc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #040d1a;
+            /* Animated Deep Blue/Cyan background gradient mesh */
+            background-image: 
+                radial-gradient(at 5% 15%, rgba(0, 210, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 95% 85%, rgba(0, 255, 204, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, #0a1931 0px, #040d1a 100%);
+            background-size: 200% 200%;
+            animation: meshMovement 14s infinite alternate ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        @keyframes meshMovement {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Glassmorphism Main Window */
+        .glass-panel {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 
+                0 12px 40px 0 rgba(0, 0, 0, 0.6),
+                0 0 30px 0 rgba(0, 210, 255, 0.15);
+            padding: 35px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+            animation: panelEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes panelEntrance {
+            0% { opacity: 0; transform: translateY(25px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px var(--accent-glow);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .section-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--text-dim);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 26px;
+            opacity: 0;
+            animation: fadeInItem 0.4s ease forwards;
+        }
+
+        @keyframes fadeInItem {
+            to { opacity: 1; }
+        }
+
+        /* Glass Input Fields for Password */
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 12px;
+            color: var(--text-color);
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            outline: none;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        input[type="password"]:focus {
+            background: rgba(0, 210, 255, 0.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* Card-based grid configuration layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Interactive Selection Cards */
+        .selectable-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+        }
+
+        .selectable-card:hover {
+            background: rgba(0, 210, 255, 0.05);
+            border-color: rgba(0, 210, 255, 0.4);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Active Card State */
+        .selectable-card.active {
+            background: rgba(0, 210, 255, 0.15);
+            border-color: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+            text-shadow: 0 0 5px #fff;
+        }
+
+        /* Dynamic sub-node container styling */
+        .dynamic-wrapper {
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* Custom Scrollbar for overflow card boxes */
+        .dynamic-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dynamic-wrapper::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        .dynamic-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(0, 210, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        /* Cyan Glow Action Buttons */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00b4ff 0%, #0055ff 100%);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 180, 255, 0.3);
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--accent-glow);
+            filter: brightness(1.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .screen-fade-out {
+            animation: fadeOutEffect 0.3s ease forwards;
+        }
+
+        @keyframes fadeOutEffect {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.96); }
+        }
+
+        .error-text {
+            color: #ff5555;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            animation: shiftError 0.3s ease;
+        }
+
+        @keyframes shiftError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Simulation Terminal Monitor Output Box */
+        .console-box {
+            background: rgba(0, 5, 15, 0.6);
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            border-radius: 14px;
+            padding: 16px;
+            height: 160px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--terminal-cyan);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        .console-row {
+            opacity: 0;
+            transform: translateX(-5px);
+            animation: printRow 0.25s ease forwards;
+        }
+
+        @keyframes printRow {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Glass Progress Track */
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            margin-bottom: 5px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #0055ff);
+            box-shadow: 0 0 15px var(--accent-color);
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-panel" id="app-window">
+        <div id="gate-screen">
+            <h1>Bellara Proxy</h1>
+            <div class="form-group" style="animation-delay: 0.1s;">
+                <span class="section-label">Security Validation Key</span>
+                <input type="password" id="gate-pass" placeholder="••••••••">
+                <div id="gate-error" class="error-text hidden"></div>
+            </div>
+            <button onclick="verifyAccess()">Verify Identity</button>
+        </div>
+
+        <div id="matrix-screen" class="hidden">
+            <h1>BELLARA PROXY PANEL</h1>
+            
+            <div class="form-group" style="animation-delay: 0.05s;">
+                <span class="section-label">Drag Headshot Sensitivity Mapping</span>
+                <div class="card-grid" id="hs-container">
+                    <div class="selectable-card" onclick="selectCard('hs', this, '50')">50% Assist</div>
+                    <div class="selectable-card" onclick="selectCard('hs', this, '60')">60% Boost</div>
+                    <div class="selectable-card active" onclick="selectCard('hs', this, '70')">70% Drag HS</div>
+                </div>
+            </div>
+
+            <div class="form-group" style="animation-delay: 0.1s;">
+                <span class="section-label">Target Engine Client</span>
+                <div class="card-grid" id="game-container">
+                    <div class="selectable-card active" onclick="selectCard('game', this, 'Free Fire Standard')">Free Fire</div>
+                    <div class="selectable-card" onclick="selectCard('game', this, 'Free Fire MAX')">Free Fire MAX</div>
+                </div>
+            </div>
+
+            <div class="form-group" style="animation-delay: 0.15s;">
+                <span class="section-label">Host Infrastructure Base</span>
+                <div class="card-grid" id="platform-container">
+                    <div class="selectable-card" onclick="selectPlatform('android', this)">Android</div>
+                    <div class="selectable-card" onclick="selectPlatform('ios', this)">iOS</div>
+                    <div class="selectable-card" onclick="selectPlatform('pc', this)">PC Core</div>
+                </div>
+            </div>
+
+            <div id="sub-node-group" class="form-group hidden">
+                <span class="section-label" id="sub-node-label">Revision Tree</span>
+                <div class="card-grid dynamic-wrapper" id="sub-node-container">
+                    </div>
+            </div>
+
+            <button onclick="executeDeployment()">INJECT</button>
+        </div>
+
+        <div id="execution-screen" class="hidden">
+            <h1>INJECTING</h1>
+            <div class="console-box" id="terminal-stream"></div>
+            <div class="progress-container">
+                <div class="progress-fill" id="stream-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store Active Parameters Globally
+        let selections = {
+            hs: "70",
+            game: "Free Fire Standard",
+            platform: "",
+            subSpec: ""
+        };
+
+        function verifyAccess() {
+            const secret = document.getElementById('gate-pass').value;
+            const errElem = document.getElementById('gate-error');
+
+            if (secret === "PROXY") {
+                const currentScreen = document.getElementById('gate-screen');
+                const nextScreen = document.getElementById('matrix-screen');
+                
+                currentScreen.classList.add('screen-fade-out');
+                setTimeout(() => {
+                    currentScreen.classList.add('hidden');
+                    nextScreen.classList.remove('hidden');
+                }, 300);
+            } else {
+                errElem.classList.remove('hidden');
+                errElem.innerText = "ACCESS DEPLOYMENT FAILED: TOKEN MISMATCH";
+            }
+        }
+
+        // Handle card active states manually inside the grids
+        function selectCard(category, element, value) {
+            const parent = element.parentElement;
+            const cards = parent.querySelectorAll('.selectable-card');
+            cards.forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+            
+            selections[category] = value;
+        }
+
+        // Special custom trigger for the platform logic cascade
+        function selectPlatform(type, element) {
+            selectCard('platform', element, type);
+            selections.subSpec = ""; // reset sub-selection
+            
+            const subGroup = document.getElementById('sub-node-group');
+            const subLabel = document.getElementById('sub-node-label');
+            const subContainer = document.getElementById('sub-node-container');
+
+            subContainer.innerHTML = "";
+            subGroup.classList.remove('hidden');
+
+            if (type === "android") {
+                subLabel.innerText = "Select Android Native API Version";
+                for (let v = 8; v <= 16; v++) {
+                    const card = document.createElement('div');
+                    card.className = 'selectable-card';
+                    card.innerText = `Android ${v}`;
+                    card.onclick = function() { selectCard('subSpec', card, `Android v${v}`); };
+                    subContainer.appendChild(card);
+                }
+            } else if (type === "ios") {
+                subLabel.innerText = "Select Apple iOS System Build";
+                const builds = ["iOS 15", "iOS 16", "iOS 17", "iOS 18 Stable"];
+                builds.forEach(b => {
+                    const card = document.createElement('div');
+                    card.className = 'selectable-card';
+                    card.innerText = b;
+                    card.onclick = function() { selectCard('subSpec', card, b); };
+                    subContainer.appendChild(card);
+                });
+            } else if (type === "pc") {
+                subLabel.innerText = "Select Direct Emulator Target Core";
+                const hypervisors = ["BlueStacks 5", "LDPlayer 9", "MSI Engine", "SmartGaga", "GameLoop DX"];
+                hypervisors.forEach(h => {
+                    const card = document.createElement('div');
+                    card.className = 'selectable-card';
+                    card.innerText = h;
+                    card.onclick = function() { selectCard('subSpec', card, h); };
+                    subContainer.appendChild(card);
+                });
+            }
+        }
+
+        function executeDeployment() {
+            if (!selections.platform) {
+                alert("Core Failure: Host Environment Platform must be specified.");
+                return;
+            }
+            if (!selections.subSpec) {
+                alert("Core Failure: System Specification Sub-build must be selected.");
+                return;
+            }
+
+            const setupMenu = document.getElementById('matrix-screen');
+            const logPanel = document.getElementById('execution-screen');
+
+            setupMenu.classList.add('screen-fade-out');
+            setTimeout(() => {
+                setupMenu.classList.add('hidden');
+                logPanel.classList.remove('hidden');
+                processMatrixLogs();
+            }, 300);
+        }
+
+        function processMatrixLogs() {
+            const streamBox = document.getElementById('terminal-stream');
+            const fillBar = document.getElementById('stream-progress');
+
+            const consoleLines = [
+                `[SYSTEM] Allocating core container virtual space hooks...`,
+                `[ENVIRONMENT] Client architecture detected: [${selections.game}]`,
+                `[TARGET] Mapping registers for execution path: [${selections.subSpec}]`,
+                `[COMPILER] Calibrating sensitivity alignment matrix to exactly: ${selections.hs}%`,
+                `[OVERLAY] Initializing proxy vector memory address patches...`,
+                `[SECURITY] Applying stealth configuration signatures...`,
+                `[SUCCESS] Engine modules fully synchronized and deployed successfully.`
+            ];
+
+            let index = 0;
+            let currentWidth = 0;
+
+            const backgroundTimer = setInterval(() => {
+                if (index < consoleLines.length) {
+                    const row = document.createElement('div');
+                    row.className = 'console-row';
+                    row.innerText = consoleLines[index];
+                    streamBox.appendChild(row);
+                    streamBox.scrollTop = streamBox.scrollHeight;
+
+                    currentWidth += Math.ceil(100 / consoleLines.length);
+                    if (currentWidth > 100 || index === consoleLines.length - 1) currentWidth = 100;
+                    fillBar.style.width = currentWidth + "%";
+
+                    index++;
+                } else {
+                    clearInterval(backgroundTimer);
+                    setTimeout(() => {
+                        alert("Bellara Proxy configuration injected successfully.");
+                    }, 200);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
